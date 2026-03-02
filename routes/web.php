@@ -5,7 +5,20 @@ use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
+// Prevent 404 when browser requests /favicon.ico
+Route::get('/favicon.ico', function () {
+    return redirect('/img/icon/logomark.min.svg');
+});
+
 Route::get('/', function () {
+    return Inertia::render('Portfolio');
+});
+
+Route::get('/about', function () {
+    return Inertia::render('About');
+});
+
+Route::get('/welcome', function () {
     return Inertia::render('Welcome', [
         'canLogin' => Route::has('login'),
         'canRegister' => Route::has('register'),

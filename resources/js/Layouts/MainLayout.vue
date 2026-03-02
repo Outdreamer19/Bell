@@ -7,13 +7,22 @@ import NavLink from '@/Components/NavLink.vue';
 import ResponsiveNavLink from '@/Components/ResponsiveNavLink.vue';
 import { Link } from '@inertiajs/vue3';
 import { switchTheme } from '../theme';
+import ThemeSwitch from '@/Components/ThemeSwitch.vue'
 
 const showingNavigationDropdown = ref(false);
 </script>
-
+<style scoped>
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid #ddd;
+}
+</style>
 <template>
     <div>
-        <div class="min-h-screen dark:bg-gray-900">
+        <div class=" dark:bg-gray-900">
             <!-- ========== HEADER ========== -->
             <header
                 class="sticky top-4 inset-x-0 flex flex-wrap md:justify-start md:flex-nowrap z-50 w-full before:absolute before:inset-0 before:max-w-[66rem] before:mx-2 before:lg:mx-auto before:rounded-[26px] before:bg-neutral-800/30 before:backdrop-blur-md">
@@ -38,6 +47,7 @@ const showingNavigationDropdown = ref(false);
                             </svg>
                         </a>
                         <!-- End Logo -->
+                         
 
                         <div class="md:hidden">
                             <button type="button"
@@ -150,7 +160,9 @@ const showingNavigationDropdown = ref(false);
                                     Contact Us
                                 </a>
                             </div>
-                            <button @click="switchTheme" class="bg-red-600 text-white mx-4 p-2 rounded-lg outline-1">Dark Mode</button>
+
+                            
+                            <ThemeSwitch />
                         </div>
                     </div>
                     <!-- End Collapse -->
